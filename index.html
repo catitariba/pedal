@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; child-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; font-src 'self'">
+<title>Pedal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pedal">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14181C">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="map" aria-label="Mapa"></div>
+
+<main id="routes" class="screen page" hidden>
+  <header><h1>Rotas</h1><button class="link" data-go="history">Histórico</button></header>
+  <div class="scroll">
+    <div id="routeCard"></div>
+    <div id="routeList"></div>
+  </div>
+  <footer class="two">
+    <button class="ghost" id="importBtn">Importar GPX</button>
+    <button class="ghost" id="freeBtn">Sair sem rota</button>
+  </footer>
+  <input type="file" id="file" multiple hidden>
+</main>
+
+<main id="ride" class="screen" hidden>
+  <div class="top">
+    <div class="bar"><span id="rideName"></span><b id="remain"></b></div>
+    <button id="theme" class="bar square" aria-label="Trocar fundo claro ou escuro"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 4A11 11 0 0 1 15 26Z" fill="currentColor"/></svg></button>
+  </div>
+  <div id="chip" class="chip" hidden></div>
+  <div id="plan" hidden></div>
+  <div id="off" hidden>
+    <svg id="offArrow" width="104" height="104" viewBox="0 0 104 104" fill="none" stroke="currentColor" stroke-width="15" aria-hidden="true"><path d="M52 94V20"/><path d="M16 50L52 14L88 50"/></svg>
+    <div><p>Fora da rota</p><strong id="offDist"></strong><p id="offSide"></p></div>
+  </div>
+  <div class="switch-row">
+    <div class="switch" id="switch"><button data-view="map">Mapa</button><button data-view="plan">Roteiro</button></div>
+    <button id="mute" class="bar" hidden>Silenciar voz</button>
+    <button id="center" class="round" aria-label="Centralizar no mapa"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><circle cx="14" cy="14" r="7"/><path d="M14 1V7M14 21V27M1 14H7M21 14H27"/></svg></button>
+  </div>
+  <section class="panel">
+    <div class="speed"><b id="speed">0,0</b><span>km/h</span></div>
+    <div class="row">
+      <div><small>Distância</small><b id="distance">0,0 km</b></div>
+      <div><small>Tempo</small><b id="time">0:00</b></div>
+      <button id="pause" aria-label="Pausar"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="5" y="3" width="8" height="26"/><rect x="19" y="3" width="8" height="26"/></svg></button>
+    </div>
+  </section>
+</main>
+
+<main id="summary" class="screen page" hidden>
+  <header><h1 id="sumTitle"></h1><button class="link" id="sumBack">Voltar</button></header>
+  <div class="scroll">
+    <p id="sumName"></p>
+    <div id="sumMap"></div>
+    <div class="big"><b id="sumDist"></b></div>
+    <div class="stats" id="sumStats"></div>
+  </div>
+  <footer id="sumActions"></footer>
+</main>
+
+<main id="history" class="screen page" hidden>
+  <header><h1>Histórico</h1><button class="link" data-go="routes">Rotas</button></header>
+  <div class="scroll">
+    <div id="month"></div>
+    <div id="rideList"></div>
+  </div>
+  <footer><button class="ghost" id="exportAll">Exportar tudo em GPX</button></footer>
+</main>
+
+<div id="toast" role="status" hidden></div>
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
